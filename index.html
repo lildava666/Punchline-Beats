@@ -140,7 +140,7 @@ details.fold .body{padding:0 14px 14px}
 <div class="app">
 <header class="top">
   <div class="mark">B</div>
-  <div><h1>BeatLab</h1><p>Студия битов · <span id="blVer">v12</span></p></div>
+  <div><h1>BeatLab</h1><p>Студия битов · <span id="blVer">v13</span></p></div>
   <div class="top-r">
     <button type="button" class="iconb" id="btnTheme" title="Тема">◐</button>
   </div>
@@ -732,6 +732,37 @@ async function analyze(f){
   }
 }
 
+
+
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function freqOf(note,oct,cents){
+  const i=NAMES.indexOf(note);
+  if(i<0) return 110;
+  const midi=(oct+1)*12+i;
+  return 440*Math.pow(2,(midi-69)/12)*Math.pow(2,(cents||0)/1200);
+}
+function parseKey(k){
+  const m=String(k||'Am').match(/^([A-G]#?b?)(m)?$/i);
+  if(!m) return {root:'A',min:true};
+  let r=m[1];
+  if(r==='Bb'||r==='bb') r='A#';
+  if(r==='Db'||r==='db') r='C#';
+  if(r==='Eb'||r==='eb') r='D#';
+  if(r==='Gb'||r==='gb') r='F#';
+  if(r==='Ab'||r==='ab') r='G#';
+  return {root:r[0].toUpperCase()+(r[1]||''), min:!!m[2]};
+}
+function scale(key,oct,cents){
+  const pk=parseKey(key);
+  let idx=NAMES.indexOf(pk.root);
+  if(idx<0) idx=9;
+  const iv=pk.min?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+  return iv.map(function(v){
+    const n=NAMES[(idx+v)%12];
+    const o=oct+Math.floor((idx+v)/12);
+    return freqOf(n,o,cents||0);
+  });
+}
 
 let noiseCache={};
 function getNoise(ac,sec){
