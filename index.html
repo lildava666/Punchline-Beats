@@ -140,7 +140,7 @@ details.fold .body{padding:0 14px 14px}
 <div class="app">
 <header class="top">
   <div class="mark">B</div>
-  <div><h1>BeatLab</h1><p>Студия битов · <span id="blVer">v15</span></p></div>
+  <div><h1>BeatLab</h1><p>Студия битов · <span id="blVer">v16</span></p></div>
   <div class="top-r">
     <button type="button" class="iconb" id="btnTheme" title="Тема">◐</button>
   </div>
@@ -270,14 +270,17 @@ details.fold .body{padding:0 14px 14px}
   </div>
   <div id="dawPanel" class="hidden" style="margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card2)">
     <div class="sec" style="margin-bottom:8px">Экспорт паттерна</div>
-    <p class="hint">Нативный .flp / .als из браузера сделать нельзя — форматы закрытые. Скачивается <b>MIDI</b> (ударные + 808/бас + мелодия отдельными дорожками) — открывается в FL Studio, Ableton, Logic, Reaper, Studio One, Cubase, Bitwig, GarageBand и др. Кинь MIDI на канал / в piano roll.</p>
-    <div class="actions3">
+    <p class="hint">Не .flp, а <b>MIDI</b> — кидаешь в FL Studio / Ableton и ставишь свои звуки в Piano Roll. Удобнее всего: <b>ZIP</b> (все дорожки отдельными файлами) или <b>MIDI (все)</b> одним файлом.</p>
+    <div class="actions" style="margin-top:4px">
+      <button type="button" class="btn btn-a" id="dawZip">Скачать ZIP</button>
       <button type="button" class="btn btn-g" id="dawMidi">MIDI (все)</button>
-      <button type="button" class="btn btn-g" id="dawDrums">MIDI drums</button>
-      <button type="button" class="btn btn-g" id="dawBass">MIDI bass</button>
+    </div>
+    <div class="actions3" style="margin-top:8px">
+      <button type="button" class="btn btn-g" id="dawDrums">drums</button>
+      <button type="button" class="btn btn-g" id="dawBass">bass</button>
+      <button type="button" class="btn btn-g" id="dawMel">melody</button>
     </div>
     <div class="actions" style="margin-top:8px">
-      <button type="button" class="btn btn-g" id="dawMel">MIDI melody</button>
       <button type="button" class="btn btn-g" id="dawTxt">Паттерн .txt</button>
     </div>
   </div>
@@ -1255,6 +1258,117 @@ function buildMidi(tracks){
   let total=parts.reduce((s,a)=>s+a.length,0);const out=new Uint8Array(total);let o=0;parts.forEach(a=>{out.set(a,o);o+=a.length});
   return out;
 }
+
+function crc32(buf){
+  let c = 0 ^ (-1);
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & (-(c & 1)));
+  }
+  return (c ^ (-1)) >>> 0;
+}
+function u16(n){ return [n & 255, (n >>> 8) & 255]; }
+function u32(n){ return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+function zipFiles(files){
+  // files: [{name, data:Uint8Array}]
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  files.forEach(function(f){
+    const name = new TextEncoder().encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const local = [].concat(
+      [0x50,0x4b,0x03,0x04], u16(20), u16(0), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0)
+    );
+    const localArr = new Uint8Array(local.length + name.length + data.length);
+    localArr.set(local, 0);
+    localArr.set(name, local.length);
+    localArr.set(data, local.length + name.length);
+    parts.push(localArr);
+    const cent = [].concat(
+      [0x50,0x4b,0x01,0x02], u16(20), u16(20), u16(0), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset)
+    );
+    const centArr = new Uint8Array(cent.length + name.length);
+    centArr.set(cent, 0);
+    centArr.set(name, cent.length);
+    central.push(centArr);
+    offset += localArr.length;
+  });
+  const centralSize = central.reduce((s,a)=>s+a.length,0);
+  const end = new Uint8Array([].concat(
+    [0x50,0x4b,0x05,0x06], u16(0), u16(0), u16(files.length), u16(files.length),
+    u32(centralSize), u32(offset), u16(0)
+  ));
+  const total = offset + centralSize + end.length;
+  const out = new Uint8Array(total);
+  let o = 0;
+  parts.forEach(function(a){ out.set(a, o); o += a.length; });
+  central.forEach(function(a){ out.set(a, o); o += a.length; });
+  out.set(end, o);
+  return out;
+}
+function midiBytes(kind){
+  // reuse patternToMidi logic but return bytes instead of download
+  if(!lastPattern) return null;
+  const {bpm,bars,stepsPerBar,pat,bnotes}=lastPattern;
+  const PPQ=480; const stepTicks=PPQ/4;
+  const us=Math.round(60000000/bpm);
+  const drum=[],bass=[],mel=[];
+  const mapKick=36,mapSnare=38,mapHat=42,mapOpen=46;
+  for(let bar=0;bar<bars;bar++){
+    for(let s=0;s<stepsPerBar;s++){
+      const t=(bar*stepsPerBar+s)*stepTicks;
+      if(pat.kick[s]){drum.push({t:t,type:'on',note:mapKick,vel:Math.round(80+pat.kick[s]*40),ch:9});drum.push({t:t+stepTicks/2,type:'off',note:mapKick,vel:0,ch:9});}
+      if(pat.snare[s]){drum.push({t:t,type:'on',note:mapSnare,vel:90,ch:9});drum.push({t:t+stepTicks/2,type:'off',note:mapSnare,vel:0,ch:9});}
+      if(pat.hat[s]){drum.push({t:t,type:'on',note:mapHat,vel:Math.round(40+pat.hat[s]*50),ch:9});drum.push({t:t+stepTicks/3,type:'off',note:mapHat,vel:0,ch:9});}
+      if(pat.open&&pat.open[s]){drum.push({t:t,type:'on',note:mapOpen,vel:70,ch:9});drum.push({t:t+stepTicks,type:'off',note:mapOpen,vel:0,ch:9});}
+    }
+    bnotes.forEach(function(n){
+      const t=(bar*stepsPerBar+n.s)*stepTicks;
+      const note=Math.max(24,Math.min(48, 24+Math.round(12*Math.log2((n.f*4)/440)+69-60)));
+      bass.push({t:t,type:'on',note:note,vel:100,ch:0});
+      bass.push({t:t+n.l*stepTicks*0.9,type:'off',note:note,vel:0,ch:0});
+    });
+  }
+  for(let bar=0;bar<bars;bar+=2){
+    const t=bar*stepsPerBar*stepTicks;
+    mel.push({t:t,type:'on',note:60,vel:70,ch:1});
+    mel.push({t:t+stepsPerBar*stepTicks*0.5,type:'off',note:60,vel:0,ch:1});
+  }
+  drum.unshift({t:0,meta:0x51,us:us});
+  bass.unshift({t:0,meta:0x51,us:us});
+  mel.unshift({t:0,meta:0x51,us:us});
+  if(kind==='drums') return buildMidi([drum]);
+  if(kind==='bass') return buildMidi([bass]);
+  if(kind==='mel') return buildMidi([mel]);
+  return buildMidi([drum,bass,mel]);
+}
+function downloadZip(){
+  if(!lastPattern){ toast('Сначала собери бит'); return; }
+  try{
+    const bpm = lastPattern.bpm || 140;
+    const files = [
+      { name: 'drums_'+bpm+'bpm.mid', data: midiBytes('drums') },
+      { name: 'bass_'+bpm+'bpm.mid', data: midiBytes('bass') },
+      { name: 'melody_'+bpm+'bpm.mid', data: midiBytes('mel') },
+      { name: 'all_'+bpm+'bpm.mid', data: midiBytes('all') }
+    ].filter(function(f){ return f.data; });
+    const z = zipFiles(files);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([z], { type: 'application/zip' }));
+    a.download = 'beatlab_'+bpm+'bpm.zip';
+    a.click();
+    toast('ZIP скачан');
+  }catch(e){
+    console.error(e);
+    toast('Ошибка ZIP');
+    status('Ошибка ZIP: '+(e.message||e));
+  }
+}
+
 function patternToMidi(kind){
   if(!lastPattern){toast('Сначала собери бит');return}
   const {bpm,bars,stepsPerBar,pat,bnotes}=lastPattern;
@@ -1315,6 +1429,7 @@ function exportPatternTxt(){
 
 $('btnRebeat').onclick=()=>generate(false);
 $('btnDaw').onclick=()=>{const p=$('dawPanel');p.classList.toggle('hidden')};
+$('dawZip').onclick=downloadZip;
 $('dawMidi').onclick=()=>patternToMidi('all');
 $('dawDrums').onclick=()=>patternToMidi('drums');
 $('dawBass').onclick=()=>patternToMidi('bass');
