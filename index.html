@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"/>
+<meta name="theme-color" content="#09090b"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>BeatLab</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#09090b;--bg2:#0c0c0f;--card:#121216;--card2:#18181d;
+  --line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.1);
+  --text:#fafafa;--mute:#a1a1aa;--dim:#71717a;
+  --a:#c8f542;--as:rgba(200,245,66,.14);--aink:#0a0a0b;
+  --r:18px;--font:'Instrument Sans',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+[data-theme="violet"]{--bg:#0b0a12;--bg2:#100e18;--card:#16131f;--card2:#1c1828;--a:#a78bfa;--as:rgba(167,139,250,.16);--aink:#0a0a0b}
+[data-theme="orange"]{--bg:#0c0a08;--bg2:#120e0a;--card:#1a1410;--card2:#221a14;--a:#ff6b00;--as:rgba(255,107,0,.16);--aink:#0a0a0b}
+[data-theme="cyan"]{--bg:#070b0d;--bg2:#0a1014;--card:#10181c;--card2:#152026;--a:#22d3ee;--as:rgba(34,211,238,.14);--aink:#0a0a0b}
+[data-theme="pink"]{--bg:#0e080c;--bg2:#140a10;--card:#1c1018;--card2:#26141f;--a:#ff2d55;--as:rgba(255,45,85,.14);--aink:#fff}
+[data-theme="red"]{--bg:#0e0808;--bg2:#140a0a;--card:#1c1010;--card2:#261414;--a:#ff3b30;--as:rgba(255,59,48,.14);--aink:#fff}
+[data-theme="mint"]{--bg:#070c0b;--bg2:#0a1210;--card:#101c19;--card2:#142622;--a:#2dd4bf;--as:rgba(45,212,191,.14);--aink:#0a0a0b}
+[data-theme="gold"]{--bg:#0c0b07;--bg2:#12100a;--card:#1a1810;--card2:#222014;--a:#fbbf24;--as:rgba(251,191,36,.16);--aink:#0a0a0b}
+[data-theme="ice"]{--bg:#0a0c0e;--bg2:#0e1216;--card:#141a20;--card2:#1a222a;--a:#e2e8f0;--as:rgba(226,232,240,.12);--aink:#0a0a0b}
+[data-theme="blood"]{--bg:#0c0606;--bg2:#120808;--card:#1a0c0c;--card2:#241010;--a:#dc2626;--as:rgba(220,38,38,.18);--aink:#fff}
+[data-theme="neon"]{--bg:#070a06;--bg2:#0a1008;--card:#101810;--card2:#142014;--a:#39ff14;--as:rgba(57,255,20,.14);--aink:#0a0a0b}
+[data-theme="acid"]{--bg:#0a0c06;--bg2:#0e1208;--card:#141a10;--card2:#1a2214;--a:#c8f542;--as:rgba(200,245,66,.16);--aink:#0a0a0b}
+[data-theme="ocean"]{--bg:#060a12;--bg2:#080e18;--card:#0e1624;--card2:#121c2e;--a:#3b82f6;--as:rgba(59,130,246,.16);--aink:#fff}
+[data-theme="grape"]{--bg:#0c0810;--bg2:#120a18;--card:#1a1024;--card2:#22142e;--a:#c084fc;--as:rgba(192,132,252,.16);--aink:#0a0a0b}
+[data-theme="sunset"]{--bg:#0e0a08;--bg2:#14100c;--card:#1c1610;--card2:#261e14;--a:#fb7185;--as:rgba(251,113,133,.16);--aink:#0a0a0b}
+[data-theme="matrix"]{--bg:#030805;--bg2:#050c08;--card:#081410;--card2:#0a1a14;--a:#00ff87;--as:rgba(0,255,135,.14);--aink:#0a0a0b}
+[data-theme="mono"]{--bg:#0a0a0a;--bg2:#111;--card:#161616;--card2:#1c1c1c;--a:#fafafa;--as:rgba(250,250,250,.1);--aink:#0a0a0b}
+[data-theme="sand"]{--bg:#0c0b09;--bg2:#12110e;--card:#1a1814;--card2:#221f18;--a:#d4a574;--as:rgba(212,165,116,.16);--aink:#0a0a0b}
+[data-theme="lava"]{--bg:#0e0806;--bg2:#140c08;--card:#1c120e;--card2:#281810;--a:#ff4d00;--as:rgba(255,77,0,.16);--aink:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;touch-action:manipulation}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 100% 45% at 50% -15%,color-mix(in srgb,var(--a) 14%,transparent),transparent 55%)}
+.app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:16px 14px calc(32px + var(--safe-b))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--a);color:var(--aink);display:grid;place-items:center;font-weight:700;font-size:16px;flex-shrink:0;box-shadow:0 4px 18px color-mix(in srgb,var(--a) 35%,transparent)}
+.top h1{font-size:17px;font-weight:700;letter-spacing:-.03em}
+.top p{font-size:12px;color:var(--mute);margin-top:2px}
+.top-r{margin-left:auto;display:flex;gap:6px}
+.iconb{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.sec{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.hint{font-size:13px;color:var(--mute);line-height:1.45;margin-bottom:12px}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:18px 14px;text-align:center;background:var(--bg2);cursor:pointer;user-select:none}
+.drop:active,.drop.drag{border-color:var(--a);background:var(--as)}
+.drop strong{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.drop span{font-size:12px;color:var(--mute)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media(max-width:400px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.metric b{display:block;font-size:15px;font-weight:700;color:var(--a);font-family:var(--mono)}
+.metric span{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+label.fl{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 6px}
+.fi,textarea.fi,select.fi{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:var(--font);font-size:16px;padding:12px 14px;outline:none;margin-bottom:10px;-webkit-appearance:none}
+textarea.fi{min-height:72px;resize:vertical;font-size:15px;line-height:1.4}
+.fi:focus{border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mute);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.chip.on{background:var(--a);border-color:var(--a);color:var(--aink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:420px){.row3{grid-template-columns:1fr 1fr}}
+.sl{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sl span.l{width:64px;font-size:11px;color:var(--mute);flex-shrink:0}
+.sl input[type=range]{flex:1;height:28px;accent-color:var(--a)}
+.sl span.v{width:44px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--text)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:none;border-radius:14px;font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-a{background:var(--a);color:var(--aink);box-shadow:0 6px 22px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn-g{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.actions3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:420px){.actions3{grid-template-columns:1fr 1fr}}
+.player{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wave{height:52px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
+.wave canvas{width:100%;height:100%;display:block}
+.tr{display:flex;align-items:center;gap:10px}
+.tr .go{width:48px;height:48px;border-radius:50%;border:none;background:var(--a);color:var(--aink);font-size:16px;font-weight:700;flex-shrink:0;cursor:pointer}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;cursor:pointer;touch-action:none}
+.bar>i{display:block;height:100%;width:0;background:var(--a);border-radius:99px}
+.time{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tag{font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font-family:var(--mono)}
+.tag em{color:var(--a);font-style:normal}
+.status{font-size:12px;color:var(--dim);margin-top:10px;font-family:var(--mono);line-height:1.4}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translateX(-50%) translateY(100px);background:var(--card2);border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:50;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.hidden{display:none!important}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.themes{display:flex;flex-wrap:wrap;gap:6px}
+.ts{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 10px 6px 8px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card2);
+  color:var(--mute);font-size:11px;font-weight:600;
+  cursor:pointer;font-family:var(--font);line-height:1;
+}
+.ts i{width:12px;height:12px;border-radius:50%;display:block;flex-shrink:0;background:currentColor;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.ts.on{border-color:color-mix(in srgb,var(--a) 45%,var(--line));background:var(--as);color:var(--text)}
+.ts.on i{box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 35%,transparent)}
+#themeCard{padding:12px 14px}
+#themeCard .hint{margin-bottom:8px;font-size:12px}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.tog:last-child{border-bottom:none}
+.tog span{font-size:13px;color:var(--text)}
+.tog button{min-width:56px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--mute);font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.tog button.on{background:var(--as);border-color:var(--a);color:var(--a)}
+details.fold{border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:10px;overflow:hidden}
+details.fold summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:'▾';color:var(--dim);font-size:12px}
+details.fold[open] summary::after{content:'▴'}
+details.fold .body{padding:0 14px 14px}
+
+.sel-wrap{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sel-dot{width:16px;height:16px;border-radius:50%;background:var(--a);flex-shrink:0;border:1px solid var(--line2);box-shadow:0 0 0 3px var(--as)}
+.sel-modern{
+  margin:0!important;flex:1;
+  background:var(--card2)!important;
+  border:1px solid var(--line2)!important;
+  border-radius:14px!important;
+  padding:13px 40px 13px 14px!important;
+  font-size:14px!important;font-weight:600;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath fill='%23a1a1aa' d='M1 1l6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 14px center!important;
+}
+.sel-modern:focus{border-color:color-mix(in srgb,var(--a) 55%,transparent)!important;box-shadow:0 0 0 3px var(--as)}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="mark">B</div>
+  <div><h1>BeatLab</h1><p>Студия битов · <span id="blVer">v12</span></p></div>
+  <div class="top-r">
+    <button type="button" class="iconb" id="btnTheme" title="Тема">◐</button>
+  </div>
+</header>
+
+<section class="card" id="themeCard">
+  <div class="sec">Тема</div>
+  <div class="sel-wrap">
+    <span class="sel-dot" id="themeDot"></span>
+    <select class="fi sel-modern" id="themeSelect" aria-label="Тема"></select>
+  </div>
+</section>
+
+<section class="card">
+  <div class="sec">Референс</div>
+  <p class="hint">Загрузи минус или трек — снимем BPM, тональность, detune и соберём бит в том же темпе/строе. Это не «вырезание» оригинального минуса из песни (для этого нужен отдельный stem-сервер), а новая партия по параметрам референса.</p>
+  <div class="drop" id="drop" role="button" tabindex="0">
+    <strong>Выбрать аудио</strong>
+    <span>mp3, wav, m4a, ogg · минус или трек</span>
+  </div>
+  <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" class="hidden"/>
+  <div class="metrics hidden" id="refMetrics">
+    <div class="metric"><b id="mBpm">—</b><span>BPM</span></div>
+    <div class="metric"><b id="mKey">—</b><span>Key</span></div>
+    <div class="metric"><b id="mDet">—</b><span>Detune</span></div>
+    <div class="metric"><b id="mDur">—</b><span>Time</span></div>
+  </div>
+  <div id="simBox" class="hidden" style="margin-top:12px">
+    <label class="fl">Сходство с референсом (0 = как сняли · 10 = лёгкие отличия)</label>
+    <div class="sl"><span class="l">Sim</span><input type="range" id="sim" min="0" max="10" value="0"/><span class="v" id="simV">0</span></div>
+    <p class="hint" style="margin:0">0 — максимально близко к снятым BPM/key и базовому паттерну. 10 — небольшие вариации ритма и 808, без сильного ухода от оригинала.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="sec">Описание</div>
+  <textarea class="fi" id="prompt" placeholder="тёмный drill, плотный 808…"></textarea>
+  <div class="sec">Жанр</div>
+  <div class="sel-wrap">
+    <select class="fi sel-modern" id="genreSelect" aria-label="Жанр"></select>
+  </div>
+  <p class="hint" id="genreHint" style="margin-top:-4px">После загрузки референса жанр, BPM, key и detune подставятся сами — можно поправить вручную.</p>
+  <div class="row2">
+    <div><label class="fl">BPM</label><input class="fi" id="bpm" type="number" inputmode="numeric" min="60" max="200" value="140"/></div>
+    <div><label class="fl">Тональность</label>
+      <select class="fi" id="key"><option>Am</option><option>Cm</option><option>Dm</option><option>Em</option><option>Fm</option><option>Gm</option><option>F#m</option><option>Bbm</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>Bb</option></select>
+    </div>
+  </div>
+  <div class="row3">
+    <div><label class="fl">Такты</label><select class="fi" id="bars"><option selected>4</option><option>8</option><option>16</option><option>32</option></select></div>
+    <div><label class="fl">Энергия</label><select class="fi" id="energy"><option value="low">Low</option><option value="mid" selected>Mid</option><option value="high">High</option></select></div>
+    <div><label class="fl">Groove</label><select class="fi" id="groove"><option value="straight">Straight</option><option value="swing" selected>Swing</option><option value="shuffle">Shuffle</option></select></div>
+  </div>
+
+  <details class="fold" open>
+    <summary>Ритм и звук</summary>
+    <div class="body">
+      <p class="hint">Крути ползунки → «Применить настройки» или «Предпрослушка» (2 такта, быстро).</p>
+      <div class="sl"><span class="l">Swing</span><input type="range" id="swing" min="0" max="40" value="8"/><span class="v" id="swingV">8%</span></div>
+      <div class="sl"><span class="l">Kick</span><input type="range" id="kickG" min="0" max="100" value="90"/><span class="v" id="kickGV">90</span></div>
+      <div class="sl"><span class="l">Snare</span><input type="range" id="snareG" min="0" max="100" value="80"/><span class="v" id="snareGV">80</span></div>
+      <div class="sl"><span class="l">Hats</span><input type="range" id="hats" min="0" max="100" value="72"/><span class="v" id="hatsV">72</span></div>
+      <div class="sl"><span class="l">808</span><input type="range" id="bass" min="0" max="100" value="85"/><span class="v" id="bassV">85</span></div>
+      <div class="sl"><span class="l">Melody</span><input type="range" id="melG" min="0" max="100" value="55"/><span class="v" id="melGV">55</span></div>
+      <div class="sl"><span class="l">Detune</span><input type="range" id="detune" min="-50" max="50" value="0"/><span class="v" id="detuneV">0¢</span></div>
+      <div class="sl"><span class="l">Human</span><input type="range" id="human" min="0" max="30" value="6"/><span class="v" id="humanV">6%</span></div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Мастеринг</summary>
+    <div class="body">
+      <div class="tog"><span>Мастеринг</span><button type="button" id="mstOn" class="on">Вкл</button></div>
+      <p class="hint">Выкл — сырой бит. Вкл — EQ, компрессия, сатурация, ширина, лимитер.</p>
+      <div class="sl"><span class="l">Low cut</span><input type="range" id="lowCut" min="20" max="120" value="30"/><span class="v" id="lowCutV">30</span></div>
+      <div class="sl"><span class="l">Bass boost</span><input type="range" id="bassBoost" min="0" max="12" value="3"/><span class="v" id="bassBoostV">3dB</span></div>
+      <div class="sl"><span class="l">Presence</span><input type="range" id="presence" min="-6" max="12" value="2"/><span class="v" id="presenceV">2dB</span></div>
+      <div class="sl"><span class="l">Comp</span><input type="range" id="comp" min="0" max="100" value="45"/><span class="v" id="compV">45</span></div>
+      <div class="sl"><span class="l">Saturation</span><input type="range" id="sat" min="0" max="100" value="15"/><span class="v" id="satV">15</span></div>
+      <div class="sl"><span class="l">Stereo</span><input type="range" id="stereo" min="0" max="100" value="35"/><span class="v" id="stereoV">35</span></div>
+      <div class="sl"><span class="l">Limiter</span><input type="range" id="limiter" min="-3" max="0" step="0.1" value="-0.8"/><span class="v" id="limiterV">-0.8</span></div>
+      <div class="sl"><span class="l">Loudness</span><input type="range" id="loud" min="0" max="100" value="70"/><span class="v" id="loudV">70</span></div>
+      <p class="hint" style="margin:8px 0 0">Компрессия, EQ, сатурация, лёгкий stereo width и лимитер. Не студийный mastering-chain, но делает бит громче и плотнее.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Дополнительно</summary>
+    <div class="body">
+      <div class="tog"><span>Half-time feel</span><button type="button" id="halfTime">Выкл</button></div>
+      <div class="tog"><span>Double-time hats</span><button type="button" id="dblHats">Выкл</button></div>
+      <div class="tog"><span>808 slides</span><button type="button" id="slides" class="on">Вкл</button></div>
+      <div class="tog"><span>Sidechain pulse</span><button type="button" id="sidechain">Выкл</button></div>
+      <div class="tog"><span>Vinyl noise</span><button type="button" id="vinyl">Выкл</button></div>
+      <div class="tog"><span>Loop preview 1 bar</span><button type="button" id="loop1">Выкл</button></div>
+      <div class="row2" style="margin-top:8px">
+        <div><label class="fl">Seed</label><input class="fi" id="seed" type="number" inputmode="numeric" placeholder="random"/></div>
+        <div style="display:flex;align-items:flex-end;padding-bottom:10px">
+          <button type="button" class="btn btn-g" id="btnRandom" style="min-height:44px">Случайный вайб</button>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="card">
+  <div class="sec">Сессия</div>
+  <div class="actions">
+    <button type="button" class="btn btn-a" id="btnPreview">Предпрослушка</button>
+    <button type="button" class="btn btn-a" id="btnGen">Собрать бит</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn btn-g" id="btnPlay" disabled>Слушать</button>
+    <button type="button" class="btn btn-g" id="btnApply" disabled>Применить настройки</button>
+  </div>
+  <div class="actions" style="margin-top:8px">
+    <button type="button" class="btn btn-g" id="btnRebeat" disabled>Перебить</button>
+    <button type="button" class="btn btn-g" id="btnStop" disabled>Стоп</button>
+  </div>
+  <div class="actions3">
+    <button type="button" class="btn btn-g" id="btnVary" disabled>Вариация</button>
+    <button type="button" class="btn btn-g" id="btnMaster" disabled>Master</button>
+  </div>
+  <div class="actions" style="margin-top:8px">
+    <button type="button" class="btn btn-g" id="btnDl" disabled>Скачать WAV</button>
+    <button type="button" class="btn btn-g" id="btnDaw" disabled>Проект для DAW</button>
+  </div>
+  <div id="dawPanel" class="hidden" style="margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card2)">
+    <div class="sec" style="margin-bottom:8px">Экспорт паттерна</div>
+    <p class="hint">Нативный .flp / .als из браузера сделать нельзя — форматы закрытые. Скачивается <b>MIDI</b> (ударные + 808/бас + мелодия отдельными дорожками) — открывается в FL Studio, Ableton, Logic, Reaper, Studio One, Cubase, Bitwig, GarageBand и др. Кинь MIDI на канал / в piano roll.</p>
+    <div class="actions3">
+      <button type="button" class="btn btn-g" id="dawMidi">MIDI (все)</button>
+      <button type="button" class="btn btn-g" id="dawDrums">MIDI drums</button>
+      <button type="button" class="btn btn-g" id="dawBass">MIDI bass</button>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="btn btn-g" id="dawMel">MIDI melody</button>
+      <button type="button" class="btn btn-g" id="dawTxt">Паттерн .txt</button>
+    </div>
+  </div>
+  <div class="meta hidden" id="outMeta">
+    <span class="tag">BPM <em id="oBpm">—</em></span>
+    <span class="tag">Key <em id="oKey">—</em></span>
+    <span class="tag">Detune <em id="oDet">0¢</em></span>
+    <span class="tag"><em id="oGenre">—</em></span>
+    <span class="tag">Master <em id="oMst">off</em></span>
+  </div>
+  <div class="player hidden" id="player">
+    <div class="wave"><canvas id="wave"></canvas></div>
+    <div class="tr">
+      <button type="button" class="go" id="btnGo" disabled>▶</button>
+      <div class="bar" id="bar"><i id="fill"></i></div>
+      <div class="time"><span id="t0">0:00</span> / <span id="t1">0:00</span></div>
+    </div>
+  </div>
+  <div class="status" id="status">Выбери жанр или загрузи референс.</div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+
+(function(){
+'use strict';
+window.__blErr=function(e){try{var m=(e&&e.message)?e.message:String(e);var st=document.getElementById('status');if(st)st.textContent='Ошибка: '+m;console.error(e);}catch(x){}};
+window.addEventListener('error',function(ev){window.__blErr(ev.error||ev.message);});
+window.addEventListener('unhandledrejection',function(ev){window.__blErr(ev.reason);});
+const THEMES=['default','acid','violet','orange','cyan','pink','red','mint','gold','ice','blood','neon','ocean','grape','sunset','matrix','mono','sand','lava'];
+const THEME_LABELS={default:'Fire',acid:'Acid',violet:'Violet',orange:'Orange',cyan:'Cyan',pink:'Pink',red:'Red',mint:'Mint',gold:'Gold',ice:'Ice',blood:'Blood',neon:'Neon',ocean:'Ocean',grape:'Grape',sunset:'Sunset',matrix:'Matrix',mono:'Mono',sand:'Sand',lava:'Lava'};
+const THEME_COLORS={default:'#c8f542',acid:'#c8f542',violet:'#a78bfa',orange:'#ff6b00',cyan:'#22d3ee',pink:'#ff2d55',red:'#ff3b30',mint:'#2dd4bf',gold:'#fbbf24',ice:'#e2e8f0',blood:'#dc2626',neon:'#39ff14',ocean:'#3b82f6',grape:'#c084fc',sunset:'#fb7185',matrix:'#00ff87',mono:'#fafafa',sand:'#d4a574',lava:'#ff4d00'};
+const GENRES=[
+{id:'trap',l:'Trap',bpm:140,swing:6,kick:'trap',hats:'roll'},
+{id:'supertrap',l:'Supertrap',bpm:145,swing:5,kick:'trap',hats:'fast'},
+{id:'melodic',l:'Melodic Trap',bpm:138,swing:8,kick:'trap',hats:'roll'},
+{id:'darktrap',l:'Dark Trap',bpm:140,swing:5,kick:'trap',hats:'drill'},
+{id:'latintrap',l:'Latin Trap',bpm:96,swing:8,kick:'dembow',hats:'reggae'},
+{id:'drill',l:'Drill',bpm:142,swing:4,kick:'drill',hats:'drill'},
+{id:'ukdrill',l:'UK Drill',bpm:140,swing:5,kick:'drill',hats:'drill'},
+{id:'nydrill',l:'NY Drill',bpm:144,swing:3,kick:'drill',hats:'drill'},
+{id:'chicagodrill',l:'Chicago Drill',bpm:140,swing:4,kick:'drill',hats:'drill'},
+{id:'brooklyn',l:'Brooklyn Drill',bpm:142,swing:4,kick:'drill',hats:'fast'},
+{id:'detroit',l:'Detroit',bpm:135,swing:6,kick:'trap',hats:'fast'},
+{id:'memphis',l:'Memphis',bpm:130,swing:10,kick:'boom',hats:'phat'},
+{id:'phonk',l:'Phonk',bpm:135,swing:12,kick:'boom',hats:'phat'},
+{id:'driftphonk',l:'Drift Phonk',bpm:150,swing:8,kick:'boom',hats:'fast'},
+{id:'rage',l:'Rage',bpm:148,swing:3,kick:'trap',hats:'fast'},
+{id:'opium',l:'Opium / Pluggnb',bpm:146,swing:7,kick:'trap',hats:'plugg'},
+{id:'plugg',l:'Plugg',bpm:144,swing:10,kick:'trap',hats:'plugg'},
+{id:'pluggnb',l:'Pluggnb',bpm:142,swing:11,kick:'trap',hats:'plugg'},
+{id:'cloud',l:'Cloud Rap',bpm:128,swing:14,kick:'soft',hats:'soft'},
+{id:'emorap',l:'Emo Rap',bpm:130,swing:12,kick:'soft',hats:'soft'},
+{id:'digicore',l:'Digicore',bpm:155,swing:6,kick:'trap',hats:'fast'},
+{id:'hyperpop',l:'Hyperpop',bpm:160,swing:6,kick:'trap',hats:'fast'},
+{id:'jersey',l:'Jersey Club',bpm:135,swing:8,kick:'club',hats:'fast'},
+{id:'baltimore',l:'Baltimore Club',bpm:130,swing:6,kick:'club',hats:'fast'},
+{id:'boombap',l:'Boom-bap',bpm:92,swing:18,kick:'boom',hats:'classic'},
+{id:'eastcoast',l:'East Coast',bpm:94,swing:16,kick:'boom',hats:'classic'},
+{id:'westcoast',l:'West Coast / G-funk',bpm:98,swing:14,kick:'boom',hats:'classic'},
+{id:'chopper',l:'Chopper',bpm:150,swing:4,kick:'trap',hats:'fast'},
+{id:'grime',l:'Grime',bpm:140,swing:5,kick:'drill',hats:'straight'},
+{id:'ukgarage',l:'UK Garage',bpm:132,swing:8,kick:'four',hats:'house'},
+{id:'lofi',l:'Lo-fi Hip-Hop',bpm:84,swing:22,kick:'soft',hats:'soft'},
+{id:'jazzrap',l:'Jazz Rap',bpm:90,swing:16,kick:'boom',hats:'classic'},
+{id:'trapmetal',l:'Trap Metal',bpm:145,swing:4,kick:'trap',hats:'fast'},
+{id:'afro',l:'Afrobeats',bpm:105,swing:10,kick:'afro',hats:'afro'},
+{id:'afrodrill',l:'Afro Drill',bpm:140,swing:6,kick:'drill',hats:'drill'},
+{id:'amapiano',l:'Amapiano',bpm:112,swing:8,kick:'four',hats:'house'},
+{id:'reggaeton',l:'Reggaeton',bpm:96,swing:6,kick:'dembow',hats:'reggae'},
+{id:'dembow',l:'Dembow',bpm:100,swing:5,kick:'dembow',hats:'reggae'},
+{id:'dancehall',l:'Dancehall',bpm:102,swing:8,kick:'dembow',hats:'reggae'},
+{id:'baile',l:'Baile Funk',bpm:130,swing:6,kick:'club',hats:'fast'},
+{id:'techno',l:'Techno',bpm:128,swing:2,kick:'four',hats:'straight'},
+{id:'minimal',l:'Minimal Techno',bpm:126,swing:2,kick:'four',hats:'straight'},
+{id:'hardtechno',l:'Hard Techno',bpm:145,swing:1,kick:'four',hats:'straight'},
+{id:'house',l:'House',bpm:122,swing:4,kick:'four',hats:'house'},
+{id:'deephouse',l:'Deep House',bpm:120,swing:6,kick:'four',hats:'house'},
+{id:'techhouse',l:'Tech House',bpm:126,swing:3,kick:'four',hats:'house'},
+{id:'progressive',l:'Progressive House',bpm:124,swing:4,kick:'four',hats:'house'},
+{id:'futurebass',l:'Future Bass',bpm:150,swing:8,kick:'trap',hats:'roll'},
+{id:'dubstep',l:'Dubstep',bpm:140,swing:4,kick:'dnb',hats:'straight'},
+{id:'riddim',l:'Riddim',bpm:140,swing:3,kick:'dnb',hats:'straight'},
+{id:'dnb',l:'Drum & Bass',bpm:174,swing:4,kick:'dnb',hats:'dnb'},
+{id:'liquid',l:'Liquid DnB',bpm:172,swing:6,kick:'dnb',hats:'dnb'},
+{id:'neurofunk',l:'Neurofunk',bpm:174,swing:3,kick:'dnb',hats:'dnb'},
+{id:'jungle',l:'Jungle',bpm:170,swing:8,kick:'dnb',hats:'dnb'},
+{id:'trance',l:'Trance',bpm:138,swing:2,kick:'four',hats:'straight'},
+{id:'psytrance',l:'Psytrance',bpm:145,swing:2,kick:'four',hats:'straight'},
+{id:'synthwave',l:'Synthwave',bpm:110,swing:8,kick:'four',hats:'classic'},
+{id:'retrowave',l:'Retrowave',bpm:118,swing:6,kick:'four',hats:'classic'},
+{id:'cyberpunk',l:'Cyberpunk',bpm:120,swing:5,kick:'four',hats:'straight'},
+{id:'ambient',l:'Ambient',bpm:80,swing:10,kick:'soft',hats:'soft'},
+{id:'idm',l:'IDM',bpm:110,swing:16,kick:'random',hats:'random'},
+{id:'experimental',l:'Experimental',bpm:110,swing:16,kick:'random',hats:'random'},
+{id:'pop',l:'Pop',bpm:120,swing:6,kick:'four',hats:'house'},
+{id:'kpop',l:'K-Pop',bpm:125,swing:5,kick:'four',hats:'house'},
+{id:'rock',l:'Rock / Alt',bpm:128,swing:4,kick:'four',hats:'straight'},
+{id:'punk',l:'Punk',bpm:160,swing:2,kick:'four',hats:'straight'},
+{id:'metal',l:'Metal',bpm:140,swing:2,kick:'four',hats:'straight'},
+{id:'gospel',l:'Gospel / Choir vibe',bpm:88,swing:12,kick:'boom',hats:'soft'},
+{id:'rnb',l:'R&B',bpm:90,swing:14,kick:'soft',hats:'soft'},
+{id:'newjack',l:'New Jack Swing',bpm:112,swing:12,kick:'boom',hats:'classic'},
+{id:'freestyle',l:'Freestyle beat',bpm:140,swing:8,kick:'trap',hats:'roll'},
+{id:'storytelling',l:'Storytelling',bpm:95,swing:14,kick:'boom',hats:'classic'},
+{id:'battle',l:'Battle / Diss',bpm:140,swing:4,kick:'trap',hats:'drill'},
+{id:'cinematic',l:'Cinematic',bpm:100,swing:8,kick:'soft',hats:'soft'},
+{id:'trailer',l:'Trailer / Epic',bpm:90,swing:4,kick:'boom',hats:'straight'},
+{id:'sigilkore',l:'Sigilkore',bpm:150,swing:5,kick:'trap',hats:'fast'},
+{id:'krushclub',l:'Krushclub',bpm:145,swing:6,kick:'club',hats:'fast'},
+{id:'jerk',l:'Jerk',bpm:100,swing:14,kick:'club',hats:'classic'},
+{id:'jerseyclub2',l:'Jersey Club 2.0',bpm:140,swing:7,kick:'club',hats:'fast'},
+{id:'baltimore2',l:'Bmore / Club',bpm:132,swing:6,kick:'club',hats:'fast'},
+{id:'buck',l:'Buck / Breaks',bpm:150,swing:4,kick:'dnb',hats:'fast'},
+{id:'jungleterror',l:'Jungle Terror',bpm:150,swing:3,kick:'four',hats:'fast'},
+{id:'tearout',l:'Tearout',bpm:140,swing:2,kick:'dnb',hats:'straight'},
+{id:'briddim',l:'Briddim',bpm:145,swing:3,kick:'dnb',hats:'straight'},
+{id:'wave',l:'Wave / Trapwave',bpm:130,swing:12,kick:'soft',hats:'soft'},
+{id:'darkwave',l:'Dark Wave',bpm:120,swing:10,kick:'soft',hats:'soft'},
+{id:'witchhouse',l:'Witch House',bpm:110,swing:16,kick:'soft',hats:'phat'},
+{id:'seapunk',l:'Seapunk / Vapor',bpm:100,swing:14,kick:'soft',hats:'soft'},
+{id:'vaporwave',l:'Vaporwave',bpm:80,swing:18,kick:'soft',hats:'soft'},
+{id:'mallsoft',l:'Mallsoft',bpm:85,swing:16,kick:'soft',hats:'soft'},
+{id:'slushwave',l:'Slushwave',bpm:90,swing:15,kick:'soft',hats:'soft'},
+{id:'hardstyle',l:'Hardstyle',bpm:150,swing:2,kick:'four',hats:'straight'},
+{id:'frenchcore',l:'Frenchcore',bpm:190,swing:1,kick:'four',hats:'straight'},
+{id:'uptempo',l:'Uptempo Hardcore',bpm:200,swing:1,kick:'four',hats:'straight'},
+{id:'terrorcore',l:'Terrorcore',bpm:200,swing:0,kick:'four',hats:'straight'},
+{id:'happyhardcore',l:'Happy Hardcore',bpm:170,swing:4,kick:'four',hats:'house'},
+{id:'gabber',l:'Gabber',bpm:180,swing:1,kick:'four',hats:'straight'},
+{id:'footwork',l:'Footwork / Juke',bpm:160,swing:8,kick:'club',hats:'fast'},
+{id:'ghettohouse',l:'Ghetto House',bpm:140,swing:6,kick:'club',hats:'fast'},
+{id:'ghettotech',l:'Ghettotech',bpm:150,swing:4,kick:'club',hats:'fast'},
+{id:'ballroom',l:'Ballroom / Vogue',bpm:128,swing:8,kick:'club',hats:'house'},
+{id:'jerseydrill',l:'Jersey Drill',bpm:140,swing:5,kick:'drill',hats:'drill'},
+{id:'sampledrill',l:'Sample Drill',bpm:142,swing:4,kick:'drill',hats:'drill'},
+{id:'sexydrill',l:'Sexy Drill',bpm:138,swing:6,kick:'drill',hats:'soft'},
+{id:'pluggold',l:'Old Plugg',bpm:140,swing:12,kick:'trap',hats:'plugg'},
+{id:'cashcow',l:'Cash Cow / Plug',bpm:143,swing:9,kick:'trap',hats:'plugg'},
+{id:'rage2',l:'New Rage',bpm:152,swing:3,kick:'trap',hats:'fast'},
+{id:'glitchcore',l:'Glitchcore',bpm:160,swing:8,kick:'random',hats:'random'},
+{id:'scenecore',l:'Scenecore',bpm:165,swing:6,kick:'trap',hats:'fast'},
+{id:'hexd',l:'HexD / Slowed',bpm:100,swing:20,kick:'soft',hats:'phat'},
+{id:'slowedreverb',l:'Slowed + Reverb',bpm:90,swing:18,kick:'soft',hats:'soft'},
+{id:'nightcore',l:'Nightcore',bpm:170,swing:4,kick:'four',hats:'house'},
+{id:'comphonk',l:'Comphonk',bpm:140,swing:10,kick:'boom',hats:'phat'},
+{id:'brazilianphonk',l:'Brazilian Phonk',bpm:150,swing:8,kick:'boom',hats:'fast'},
+{id:'russianphonk',l:'Russian Phonk',bpm:145,swing:10,kick:'boom',hats:'phat'},
+{id:'drift',l:'Drift / Car Phonk',bpm:155,swing:7,kick:'boom',hats:'fast'},
+{id:'chestercore',l:'Chestercore / Emo',bpm:135,swing:10,kick:'soft',hats:'soft'},
+{id:'krush',l:'Krush / Krushfunk',bpm:148,swing:5,kick:'club',hats:'fast'},
+{id:'jazzy',l:'Jazzy Beats',bpm:88,swing:18,kick:'boom',hats:'classic'},
+{id:'chillhop',l:'Chillhop',bpm:82,swing:20,kick:'soft',hats:'soft'},
+{id:'lofirnb',l:'Lo-fi R&B',bpm:86,swing:16,kick:'soft',hats:'soft'},
+{id:'afropop',l:'Afropop',bpm:108,swing:9,kick:'afro',hats:'afro'},
+{id:'gqom',l:'Gqom',bpm:125,swing:4,kick:'four',hats:'straight'},
+{id:'shangaan',l:'Shangaan Electro',bpm:170,swing:3,kick:'four',hats:'fast'},
+{id:'kuduro',l:'Kuduro',bpm:140,swing:5,kick:'club',hats:'fast'},
+{id:'azonto',l:'Azonto',bpm:120,swing:8,kick:'afro',hats:'afro'},
+{id:'highlife',l:'Highlife vibe',bpm:110,swing:10,kick:'afro',hats:'afro'},
+{id:'moombahton',l:'Moombahton',bpm:108,swing:8,kick:'dembow',hats:'reggae'},
+{id:'moombahcore',l:'Moombahcore',bpm:110,swing:4,kick:'dembow',hats:'fast'},
+{id:'trapfunk',l:'Trap Funk',bpm:135,swing:6,kick:'trap',hats:'fast'},
+{id:'phonkhouse',l:'Phonk House',bpm:128,swing:8,kick:'boom',hats:'house'},
+{id:'organic',l:'Organic House',bpm:122,swing:8,kick:'four',hats:'house'},
+{id:'melodictechno',l:'Melodic Techno',bpm:125,swing:3,kick:'four',hats:'straight'},
+{id:'afrohouse',l:'Afro House',bpm:120,swing:6,kick:'four',hats:'afro'},
+{id:'ukfunky',l:'UK Funky',bpm:130,swing:7,kick:'four',hats:'house'},
+{id:'bashment',l:'Bashment',bpm:100,swing:8,kick:'dembow',hats:'reggae'},
+{id:'soca',l:'Soca vibe',bpm:160,swing:6,kick:'club',hats:'fast'},
+{id:'dembowunderground',l:'Underground Dembow',bpm:98,swing:5,kick:'dembow',hats:'reggae'},
+{id:'typebeat',l:'Type Beat / Generic',bpm:140,swing:8,kick:'trap',hats:'roll'},
+{id:'soundcloud',l:'SoundCloud Underground',bpm:142,swing:9,kick:'trap',hats:'plugg'}
+,
+{id:'shadowrap',l:'Shadow Rap',bpm:136,swing:7,kick:'trap',hats:'drill'},
+{id:'horrorcore',l:'Horrorcore beat',bpm:130,swing:9,kick:'boom',hats:'phat'},
+{id:'plugghard',l:'Hard Plugg',bpm:148,swing:6,kick:'trap',hats:'plugg'},
+{id:'dmv',l:'DMV / Go-go vibe',bpm:128,swing:10,kick:'club',hats:'house'},
+{id:'nola',l:'New Orleans bounce',bpm:105,swing:8,kick:'club',hats:'fast'},
+{id:'chopped',l:'Chopped & Screwed',bpm:65,swing:22,kick:'soft',hats:'soft'},
+{id:'ragephonk',l:'Rage Phonk',bpm:152,swing:4,kick:'boom',hats:'fast'},
+{id:'underground',l:'Underground Hard',bpm:144,swing:5,kick:'trap',hats:'drill'},
+{id:'scug',l:'SC Underground Hard',bpm:146,swing:4,kick:'trap',hats:'fast'},
+{id:'murder',l:'Murder Beat',bpm:140,swing:3,kick:'drill',hats:'drill'},
+{id:'void',l:'Void / Abyss',bpm:128,swing:11,kick:'soft',hats:'drill'},
+{id:'glitchtrap',l:'Glitch Trap',bpm:145,swing:5,kick:'trap',hats:'fast'},
+{id:'distorted',l:'Distorted 808',bpm:142,swing:4,kick:'trap',hats:'roll'},
+{id:'hyperrage',l:'Hyper Rage',bpm:160,swing:2,kick:'trap',hats:'fast'},
+{id:'kencarson',l:'Opium-type dark',bpm:148,swing:6,kick:'trap',hats:'plugg'},
+{id:'yeattype',l:'Rage-type / tonka',bpm:150,swing:3,kick:'trap',hats:'fast'},
+{id:'soicestyle',l:'Plugg + rage hybrid',bpm:144,swing:8,kick:'trap',hats:'plugg'}];
+
+let genre='trap',ctx=null,master=null,buffer=null,rawBuffer=null,srcNode=null,playing=false,playStart=0,playOff=0,raf=0;
+let ref={bpm:null,key:null,detune:0};
+let flags={mst:true,half:false,dbl:false,slides:true,side:false,vinyl:false,loop1:false};
+let lastPattern=null; // for MIDI export
+let rngSeed=Math.floor(Math.random()*1e9);
+
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+const status=m=>{$('status').textContent=m};
+const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rand(){if(!rand._fn)rand._fn=mulberry32(rngSeed);return rand._fn()}
+function reseed(s){rngSeed=s||Math.floor(Math.random()*1e9);rand._fn=mulberry32(rngSeed);$('seed').value=rngSeed}
+
+/* themes */
+function setTheme(name){
+  name = name || 'default';
+  if(name==='default') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', name);
+  try{ localStorage.setItem('bl_th', name); localStorage.setItem('bl_user_theme','1'); }catch(e){}
+  const sel=$('themeSelect'); if(sel && sel.value!==name) sel.value=name;
+  const dot=$('themeDot'); if(dot) dot.style.background=THEME_COLORS[name]||'var(--a)';
+  
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta){
+    requestAnimationFrame(()=>{
+      meta.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#09090b';
+    });
+  }
+  try{ if(buffer) drawWave(buffer); }catch(e){}
+}
+(function initThemes(){
+  const sel=$('themeSelect');
+  if(!sel) return;
+  sel.innerHTML=THEMES.map(tn=>'<option value="'+tn+'">'+(THEME_LABELS[tn]||tn)+'</option>').join('');
+  sel.onchange=()=>setTheme(sel.value);
+  let saved='default';
+  try{ saved=localStorage.getItem('bl_th')||'default'; }catch(e){}
+  if(!THEMES.includes(saved)) saved='default';
+  sel.value=saved;
+  setTheme(saved);
+  const btn=$('btnTheme');
+  if(btn) btn.onclick=()=>{
+    const card=$('themeCard');
+    if(!card) return;
+    card.scrollIntoView({behavior:'smooth',block:'nearest'});
+    try{ sel.focus(); }catch(e){}
+  };
+})();
+
+function ensure(){
+  if(!ctx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) throw new Error('Web Audio не поддерживается');
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=0.95; master.connect(ctx.destination);
+  }
+  if(ctx.state==='suspended'){ try{ ctx.resume(); }catch(e){} }
+  return ctx;
+}
+
+function renderGenres(){
+  const sel=$('genreSelect'); if(!sel) return;
+  const groups={
+    'Hip-Hop / Trap':['trap','supertrap','melodic','darktrap','latintrap','plugg','pluggnb','pluggold','cashcow','opium','cloud','emorap','rage','rage2','detroit','memphis','chopper','trapmetal','freestyle','storytelling','battle','typebeat','soundcloud','shadowrap','plugghard','underground','scug'],
+    'Drill':['drill','ukdrill','nydrill','chicagodrill','brooklyn','afrodrill','grime','jerseydrill','sampledrill','sexydrill'],
+    'Phonk / Club':['phonk','driftphonk','comphonk','brazilianphonk','russianphonk','drift','jersey','jerseyclub2','baltimore','baltimore2','baile','jerk','krushclub','krush','ghettohouse','ghettotech','footwork','ballroom'],
+    'SoundCloud / UG':['soundcloud','scug','underground','sigilkore','hexd','krush','krushclub','shadowrap','horrorcore','murder','void','plugghard','glitchtrap','distorted','hyperrage','ragephonk','yeattype','kencarson','soicestyle','wave','darkwave','witchhouse','slowedreverb','chopped','glitchcore','scenecore','digicore','hyperpop','chestercore','nightcore','seapunk','vaporwave','mallsoft','slushwave','typebeat'],
+    'Classic':['boombap','eastcoast','westcoast','jazzrap','jazzy','chillhop','newjack','gospel','rnb','lofirnb'],
+    'Afro / Latin':['afro','afropop','amapiano','gqom','shangaan','kuduro','azonto','highlife','reggaeton','dembow','dembowunderground','dancehall','bashment','soca','moombahton','moombahcore','trapfunk'],
+    'Electronic':['techno','minimal','hardtechno','melodictechno','house','deephouse','techhouse','progressive','organic','afrohouse','phonkhouse','trance','psytrance','futurebass','dubstep','riddim','tearout','briddim','dnb','liquid','neurofunk','jungle','ukgarage','ukfunky'],
+    'Hard / Core':['hardstyle','frenchcore','uptempo','terrorcore','happyhardcore','gabber','jungleterror','buck'],
+    'Other':['lofi','synthwave','retrowave','cyberpunk','ambient','idm','experimental','pop','kpop','rock','punk','metal','cinematic','trailer']
+  };
+  let html='';
+  Object.keys(groups).forEach(label=>{
+    html+='<optgroup label="'+label+'">';
+    groups[label].forEach(id=>{
+      const g=GENRES.find(x=>x.id===id); if(!g) return;
+      html+='<option value="'+g.id+'"'+(g.id===genre?' selected':'')+'>'+g.l+'</option>';
+    });
+    html+='</optgroup>';
+  });
+  // any leftover
+  const used=new Set(Object.values(groups).flat());
+  GENRES.forEach(g=>{ if(!used.has(g.id)) html+='<option value="'+g.id+'"'+(g.id===genre?' selected':'')+'>'+g.l+'</option>'; });
+  sel.innerHTML=html;
+  sel.value=genre;
+  sel.onchange=()=>{
+    genre=sel.value;
+    const g=GENRES.find(x=>x.id===genre);
+    if(g && !ref.bpm){ $('bpm').value=g.bpm; $('swing').value=g.swing; $('swingV').textContent=g.swing+'%'; }
+  };
+}
+renderGenres();
+
+const sliders=[
+  ['swing','swingV','%'],['sim','simV',''],['kickG','kickGV',''],['snareG','snareGV',''],['hats','hatsV',''],['bass','bassV',''],['melG','melGV',''],
+  ['detune','detuneV','¢'],['human','humanV','%'],['lowCut','lowCutV',''],['bassBoost','bassBoostV','dB'],
+  ['presence','presenceV','dB'],['comp','compV',''],['sat','satV',''],['stereo','stereoV',''],['limiter','limiterV',''],['loud','loudV','']
+];
+sliders.forEach(([id,vid,suf])=>{
+  const el=$(id);if(!el)return;
+  el.oninput=()=>{let v=el.value;if(id==='detune'&&+v>0)v='+'+v;if(id==='presence'&&+v>0)v='+'+v;$(vid).textContent=v+suf};
+});
+
+function bindTog(id,key){
+  const b=$(id);if(!b)return;
+  b.onclick=()=>{flags[key]=!flags[key];b.textContent=flags[key]?'Вкл':'Выкл';b.classList.toggle('on',flags[key]);
+    if(key==='mst')$('oMst').textContent=flags.mst?'on':'off'};
+}
+bindTog('mstOn','mst');bindTog('halfTime','half');bindTog('dblHats','dbl');bindTog('slides','slides');
+bindTog('sidechain','side');bindTog('vinyl','vinyl');bindTog('loop1','loop1');
+
+const drop=$('drop'),file=$('file');
+function openPicker(e){if(e)e.preventDefault();try{file.click()}catch(err){}}
+drop.addEventListener('click',openPicker);
+drop.addEventListener('touchend',e=>{e.preventDefault();openPicker()},{passive:false});
+file.addEventListener('change',()=>{if(file.files&&file.files[0])analyze(file.files[0])});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)analyze(f)});
+
+async function analyze(f){
+  try{
+    ensure(); status('Анализ…');
+    const ab = await f.arrayBuffer();
+    const audio = await ctx.decodeAudioData(ab.slice(0));
+    const data = audio.getChannelData(0);
+    const sr = audio.sampleRate;
+    const dur = audio.duration;
+
+    // --- BPM: downsample energy curve (fast) ---
+    const hop = Math.max(1, Math.floor(sr * 0.01)); // 10ms
+    const en = [];
+    const maxScan = Math.min(data.length, Math.floor(sr * 90)); // first 90s max
+    for (let i = 0; i < maxScan; i += hop) {
+      let e = 0;
+      const end = Math.min(i + hop, maxScan);
+      for (let j = i; j < end; j += 4) e += data[j] * data[j];
+      en.push(e);
+    }
+    // high-pass energy (onset emphasis)
+    const diff = [];
+    for (let i = 1; i < en.length; i++) diff.push(Math.max(0, en[i] - en[i - 1]));
+    const mean = diff.reduce((a, b) => a + b, 0) / Math.max(diff.length, 1);
+    const peaks = [];
+    for (let i = 2; i < diff.length - 2; i++) {
+      if (diff[i] > mean * 1.5 && diff[i] > diff[i - 1] && diff[i] >= diff[i + 1]) peaks.push(i);
+    }
+    const iv = [];
+    for (let i = 1; i < peaks.length; i++) {
+      const dt = (peaks[i] - peaks[i - 1]) * 0.01;
+      if (dt > 0.22 && dt < 1.0) iv.push(dt);
+    }
+    let bpm = 140;
+    if (iv.length >= 6) {
+      // histogram of IOIs → BPM candidates
+      const bins = {};
+      iv.forEach(dt => {
+        let b = Math.round(60 / dt);
+        while (b < 75) b *= 2;
+        while (b > 180) b = Math.round(b / 2);
+        if (b >= 75 && b <= 180) bins[b] = (bins[b] || 0) + 1;
+      });
+      let bestB = 140, bestC = 0;
+      Object.keys(bins).forEach(k => {
+        const v = bins[k] + (bins[k - 1] || 0) * 0.5 + (bins[+k + 1] || 0) * 0.5;
+        if (v > bestC) { bestC = v; bestB = +k; }
+      });
+      bpm = bestB;
+    }
+
+    // --- Key + detune: sparse chroma (fast) ---
+    let key = 'Am', detuneCents = 0;
+    try {
+      const chroma = new Array(12).fill(0);
+      let bestBinMag = 0, bestFreq = 0;
+      const N = 2048;
+      const step = Math.floor(sr * 0.12);
+      const frames = Math.min(24, Math.max(4, Math.floor((Math.min(data.length, sr * 45) - N) / step)));
+      for (let fr = 0; fr < frames; fr++) {
+        const off = fr * step;
+        for (let bin = 6; bin < N / 2; bin += 3) {
+          const freq = bin * sr / N;
+          if (freq < 70 || freq > 1000) continue;
+          let re = 0, im = 0;
+          for (let i = 0; i < N; i += 12) {
+            const s = data[off + i] || 0;
+            const a = 2 * Math.PI * bin * i / N;
+            re += s * Math.cos(a); im += s * Math.sin(a);
+          }
+          const mag = re * re + im * im;
+          if (mag > bestBinMag && freq > 90 && freq < 450) { bestBinMag = mag; bestFreq = freq; }
+          const midi = 69 + 12 * Math.log2(freq / 440);
+          if (!isFinite(midi)) continue;
+          chroma[((Math.round(midi) % 12) + 12) % 12] += mag;
+        }
+      }
+      const maj = [6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
+      const minp = [6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+      const names = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+      let best = { s: -1, k: 'Am' };
+      for (let sh = 0; sh < 12; sh++) {
+        let sM = 0, sN = 0;
+        for (let i = 0; i < 12; i++) { sM += chroma[(i + sh) % 12] * maj[i]; sN += chroma[(i + sh) % 12] * minp[i]; }
+        if (sM > best.s) best = { s: sM, k: names[sh] };
+        if (sN > best.s) best = { s: sN, k: names[sh] + 'm' };
+      }
+      key = best.k;
+      // detune only if clearly off-center (≥ 8 cents)
+      if (bestFreq > 0) {
+        const midi = 69 + 12 * Math.log2(bestFreq / 440);
+        const nearest = Math.round(midi);
+        const cents = Math.round((midi - nearest) * 100);
+        if (Math.abs(cents) >= 8) detuneCents = Math.max(-50, Math.min(50, cents));
+        else detuneCents = 0;
+      }
+    } catch (e) {}
+
+    ref = { bpm, key, detune: detuneCents };
+    $('refMetrics').classList.remove('hidden');
+    const sb = $('simBox'); if (sb) sb.classList.remove('hidden');
+    $('mBpm').textContent = bpm;
+    $('mKey').textContent = key;
+    $('mDet').textContent = detuneCents ? ((detuneCents > 0 ? '+' : '') + detuneCents + '¢') : '—';
+    $('mDur').textContent = dur.toFixed(1) + 's';
+    $('bpm').value = bpm;
+    if ([...$('key').options].some(o => o.value === key)) $('key').value = key;
+    $('detune').value = detuneCents;
+    $('detuneV').textContent = detuneCents ? ((detuneCents > 0 ? '+' : '') + detuneCents + '¢') : '0¢';
+
+    // genre by BPM bands (refined)
+    if (bpm >= 168) genre = 'dnb';
+    else if (bpm >= 155) genre = 'hyperpop';
+    else if (bpm >= 148) genre = 'rage';
+    else if (bpm >= 140) genre = (String(key).endsWith('m') ? 'drill' : 'trap');
+    else if (bpm >= 132) genre = 'phonk';
+    else if (bpm >= 124) genre = 'techno';
+    else if (bpm >= 116) genre = 'house';
+    else if (bpm >= 108) genre = 'amapiano';
+    else if (bpm >= 100) genre = 'afro';
+    else if (bpm >= 94) genre = 'reggaeton';
+    else if (bpm >= 86) genre = 'boombap';
+    else genre = 'lofi';
+
+    renderGenres();
+    const gMeta = GENRES.find(x => x.id === genre);
+    if (gMeta) { $('swing').value = gMeta.swing; $('swingV').textContent = gMeta.swing + '%'; }
+    const detStr = detuneCents ? (' · detune ' + (detuneCents > 0 ? '+' : '') + detuneCents + '¢') : '';
+    status('Авто: ' + (gMeta ? gMeta.l : genre) + ' · ' + bpm + ' BPM · ' + key + detStr);
+    const gh = $('genreHint');
+    if (gh) gh.textContent = 'Определено: ' + (gMeta ? gMeta.l : genre) + ' · ' + bpm + ' BPM · ' + key + detStr + ' — можно сменить.';
+    toast('Анализ готов');
+  } catch (err) {
+    status('Не удалось прочитать файл');
+    toast('Ошибка файла');
+    console.error(err);
+  }
+}
+
+
+let noiseCache={};
+function getNoise(ac,sec){
+  const key=ac.sampleRate+'_'+sec;
+  if(noiseCache[key]) return noiseCache[key];
+  const len=Math.max(1, Math.floor(ac.sampleRate*sec));
+  const nb=ac.createBuffer(1,len,ac.sampleRate);
+  const d=nb.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  noiseCache[key]=nb;
+  return nb;
+}
+function kick(ac,dest,t,type,vel){
+  vel = Math.max(0.05, vel || 0.8);
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type='sine';
+  const f0 = type==='boom'?120:type==='four'?78:type==='dnb'?105:148;
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.linearRampToValueAtTime(42, t+0.09);
+  g.gain.setValueAtTime(vel, t);
+  g.gain.linearRampToValueAtTime(0.0001, t+0.28);
+  o.connect(g); g.connect(dest);
+  o.start(t); o.stop(t+0.32);
+  const n=ac.createBufferSource();
+  n.buffer=getNoise(ac, 0.02);
+  const ng=ac.createGain();
+  ng.gain.setValueAtTime(0.25*vel, t);
+  ng.gain.linearRampToValueAtTime(0.0001, t+0.02);
+  n.connect(ng); ng.connect(dest);
+  n.start(t); n.stop(t+0.025);
+}
+function snare(ac,dest,t,soft,vel){
+  vel = Math.max(0.05, vel || 0.7);
+  const n=ac.createBufferSource();
+  n.buffer=getNoise(ac, 0.18);
+  const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=soft?1700:2100;
+  const g=ac.createGain();
+  g.gain.setValueAtTime((soft?0.32:0.5)*vel, t);
+  g.gain.linearRampToValueAtTime(0.0001, t+0.14);
+  n.connect(bp); bp.connect(g); g.connect(dest);
+  n.start(t); n.stop(t+0.18);
+}
+function hat(ac,dest,t,vol,open){
+  vol = Math.max(0.05, vol || 0.3);
+  const n=ac.createBufferSource();
+  n.buffer=getNoise(ac, open?0.12:0.04);
+  const hp=ac.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7200;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.linearRampToValueAtTime(0.0001, t+(open?0.1:0.03));
+  n.connect(hp); hp.connect(g); g.connect(dest);
+  n.start(t); n.stop(t+(open?0.12:0.04));
+}
+function bass808(ac,dest,t,freq,dur,slide){
+  freq = Math.max(28, freq || 55);
+  dur = Math.max(0.08, dur || 0.2);
+  const o=ac.createOscillator(), g=ac.createGain(), lp=ac.createBiquadFilter();
+  o.type='sine';
+  o.frequency.setValueAtTime(freq, t);
+  if(slide && slide!==freq){
+    o.frequency.linearRampToValueAtTime(Math.max(28, slide), t+Math.min(dur, 0.3));
+  }
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(0.85, t+0.02);
+  g.gain.linearRampToValueAtTime(0.0001, t+dur);
+  lp.type='lowpass'; lp.frequency.value=550;
+  o.connect(g); g.connect(lp); lp.connect(dest);
+  o.start(t); o.stop(t+dur+0.02);
+}
+function chord(ac,dest,t,freqs,dur,vol){
+  vol = Math.max(0.01, vol || 0.2);
+  dur = Math.max(0.1, dur || 0.5);
+  (freqs||[]).forEach((f,i)=>{
+    if(!f || !isFinite(f)) return;
+    const o=ac.createOscillator(), g=ac.createGain(), lp=ac.createBiquadFilter();
+    o.type = i%2 ? 'triangle' : 'sine';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(vol/Math.max(1,freqs.length), t+0.05);
+    g.gain.linearRampToValueAtTime(0.0001, t+dur);
+    lp.type='lowpass'; lp.frequency.value=2200;
+    o.connect(g); g.connect(lp); lp.connect(dest);
+    o.start(t); o.stop(t+dur+0.02);
+  });
+}
+function pluck(ac,dest,t,freq,vol){
+  if(!freq || !isFinite(freq)) return;
+  vol = Math.max(0.01, vol || 0.1);
+  const o=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter();
+  o.type='sawtooth'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(vol, t+0.01);
+  g.gain.linearRampToValueAtTime(0.0001, t+0.22);
+  f.type='lowpass'; f.frequency.setValueAtTime(1600, t); f.frequency.linearRampToValueAtTime(350, t+0.18);
+  o.connect(f); f.connect(g); g.connect(dest);
+  o.start(t); o.stop(t+0.25);
+}
+function pattern(g,steps){
+  const kick=new Array(steps).fill(0),snare=new Array(steps).fill(0),hatA=new Array(steps).fill(0),open=new Array(steps).fill(0);
+  const st=g.kick||'trap';
+  if(st==='four'){for(let i=0;i<steps;i+=4)kick[i]=1}
+  else if(st==='boom'||st==='soft'){kick[0]=1;kick[8]=1;snare[4]=1;snare[12]=1}
+  else if(st==='dembow'){kick[0]=1;kick[6]=1;kick[8]=1;kick[14]=1;snare[4]=1;snare[12]=1}
+  else if(st==='drill'){kick[0]=1;kick[3]=0.7;kick[7]=1;kick[10]=0.8;snare[4]=1;snare[12]=1;snare[13]=0.45}
+  else if(st==='dnb'){kick[0]=1;kick[10]=1;snare[4]=1;snare[12]=1}
+  else if(st==='club'){for(let i=0;i<steps;i+=4)kick[i]=1;snare[4]=0.5;snare[12]=0.5}
+  else if(st==='afro'){kick[0]=1;kick[5]=0.7;kick[8]=1;snare[4]=0.8;snare[12]=0.8}
+  else{kick[0]=1;kick[7]=0.85;kick[9]=0.5;kick[14]=0.7;snare[4]=1;snare[12]=1}
+  const hs=g.hats||'roll';
+  for(let i=0;i<steps;i++){
+    if(hs==='straight'||hs==='house'){if(i%2===0)hatA[i]=0.65}
+    else if(hs==='classic'){if(i%2===1)hatA[i]=0.5}
+    else if(hs==='soft'){if(i%4===2)hatA[i]=0.38}
+    else if(hs==='drill'){hatA[i]=i%2===0?0.5:0.32;if(i%8===7)hatA[i]=0.75}
+    else if(hs==='fast'||hs==='roll'){hatA[i]=0.42+0.2*(i%3===0);if(i%16>=12&&i%2===0)hatA[i]=0.72}
+    else if(hs==='plugg'){if(i%2===0)hatA[i]=0.48;if(i%8===3||i%8===6)hatA[i]=0.68}
+    else if(hs==='dnb')hatA[i]=0.48;
+    else if(hs==='random')hatA[i]=rand()>0.45?0.35+rand()*0.4:0;
+    else if(i%2===0)hatA[i]=0.48;
+  }
+  if(flags.dbl){for(let i=0;i<steps;i++)if(!hatA[i])hatA[i]=0.35}
+  open[6]=0.45;open[14]=0.4;return{kick,snare,hat:hatA,open};
+}
+function bassPat(sc,gid){const r=sc[0]/4,f5=(sc[4]||sc[0]*1.5)/4;if(gid==='drill'||gid==='ukdrill')return[{s:0,f:r,l:3},{s:3,f:r*0.75,l:2,slide:r},{s:7,f:f5,l:2},{s:10,f:r,l:3}];if(gid==='boombap'||gid==='lofi')return[{s:0,f:r,l:4},{s:8,f:f5,l:4}];if(gid==='dnb')return[{s:0,f:r,l:2},{s:4,f:r,l:2},{s:8,f:f5,l:2},{s:12,f:r*1.2,l:2}];return[{s:0,f:r,l:4},{s:7,f:r*0.84,l:2,slide:r},{s:12,f:f5,l:3}]}
+function parsePrompt(t){t=(t||'').toLowerCase();const o={};const m=t.match(/(\d{2,3})\s*bpm|bpm\s*(\d{2,3})/);if(m)o.bpm=+(m[1]||m[2]);const map=[[/sigil/,'sigilkore'],[/krush/,'krushclub'],[/jerk/,'jerk'],[/vapor|mallsoft/,'vaporwave'],[/hexd|slowed/,'hexd'],[/glitchcore|scenecore/,'glitchcore'],[/uk\s*drill/,'ukdrill'],[/drill/,'drill'],[/phonk|фонк/,'phonk'],[/gqom/,'gqom'],[/footwork|juke/,'footwork'],[/boom[\s-]*bap/,'boombap'],[/lo[\s-]*fi|лофи/,'lofi'],[/plugg/,'plugg'],[/rage/,'rage'],[/cloud/,'cloud'],[/jersey/,'jersey'],[/afro/,'afro'],[/reggaeton/,'reggaeton'],[/techno/,'techno'],[/house/,'house'],[/dnb|drum/,'dnb'],[/hyper/,'hyperpop'],[/melodic|мелодик/,'melodic'],[/trap|трэп/,'trap']];for(const[re,id]of map)if(re.test(t)){o.genre=id;break}if(/dark|тёмн|жестк|hard/i.test(t))o.energy='high';if(/chill|soft|мягк/i.test(t))o.energy='low';return o}
+
+function makeMasterChain(ac,input,output){
+  if(!flags.mst){ input.connect(output); return; }
+  const low=ac.createBiquadFilter(); low.type='highpass'; low.frequency.value=+$('lowCut').value||30;
+  const bassEq=ac.createBiquadFilter(); bassEq.type='lowshelf'; bassEq.frequency.value=110; bassEq.gain.value=+$('bassBoost').value||0;
+  const mid=ac.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=3200; mid.Q.value=0.9; mid.gain.value=+$('presence').value||0;
+  const comp=ac.createDynamicsCompressor();
+  const cAmt=(+$('comp').value||0)/100;
+  comp.threshold.value=-12-cAmt*18; comp.knee.value=6; comp.ratio.value=2+cAmt*6;
+  comp.attack.value=0.008; comp.release.value=0.12;
+  const satAmt=(+$('sat').value||0)/100;
+  const sh=ac.createWaveShaper();
+  const curve=new Float32Array(256);
+  for(let i=0;i<256;i++){ const x=i/128-1; curve[i]=Math.tanh(x*(1+satAmt*3)); }
+  sh.curve=curve; sh.oversample='2x';
+  const lim=ac.createDynamicsCompressor();
+  lim.threshold.value=+$('limiter').value||-0.8; lim.knee.value=0; lim.ratio.value=20;
+  lim.attack.value=0.001; lim.release.value=0.05;
+  const outG=ac.createGain();
+  outG.gain.value=0.6+((+$('loud').value||70)/100)*0.5;
+  input.connect(low); low.connect(bassEq); bassEq.connect(mid); mid.connect(comp);
+  comp.connect(sh); sh.connect(lim); lim.connect(outG); outG.connect(output);
+}
+
+
+async function generate(vary, opts){
+  opts = opts || {};
+  const preview = !!opts.preview;
+  const btnG = $('btnGen'), btnP = $('btnPreview');
+  if(btnG) btnG.disabled = true;
+  if(btnP) btnP.disabled = true;
+  status(preview ? 'Превью…' : 'Собираю…');
+  try {
+    ensure();
+    try { await ctx.resume(); } catch(e) {}
+    let bpm = parseFloat(($('bpm') && $('bpm').value) || 140) || 140;
+    bpm = Math.min(200, Math.max(60, bpm));
+    const key = (($('key') && $('key').value) || 'Am');
+    let bars = parseInt(($('bars') && $('bars').value) || '4', 10) || 4;
+    if(preview) bars = 1;
+    bars = Math.min(16, Math.max(1, bars));
+    const swing = (parseFloat(($('swing') && $('swing').value) || 8) || 0) / 100;
+    const cents = parseFloat(($('detune') && $('detune').value) || 0) || 0;
+    const kickLvl = Math.max(0.1, (parseFloat(($('kickG') && $('kickG').value) || 90) || 90) / 100);
+    const snareLvl = Math.max(0.1, (parseFloat(($('snareG') && $('snareG').value) || 80) || 80) / 100);
+    const bassLvl = Math.max(0.1, (parseFloat(($('bass') && $('bass').value) || 85) || 85) / 100);
+    const hatLvl = Math.max(0.1, (parseFloat(($('hats') && $('hats').value) || 72) || 72) / 100);
+    const gMeta = (GENRES && GENRES.find(function(x){ return x.id === genre; })) || { kick: 'trap', hats: 'roll', l: genre || 'trap' };
+    const steps = 16;
+    const stepDur = (60 / bpm) / 4;
+    const duration = steps * bars * stepDur + 0.3;
+    const sc = scale(key, 3, cents);
+    const pat = pattern(gMeta, steps);
+    const notes = bassPat(sc, genre || 'trap');
+    lastPattern = { bpm: bpm, key: key, bars: bars, stepsPerBar: steps, pat: pat, bnotes: notes, genre: genre, cents: cents };
+    function when(s){ return s * stepDur + ((s % 2 === 1) ? stepDur * swing * 0.5 : 0); }
+
+    if(preview){
+      var t0 = ctx.currentTime + 0.1;
+      var mix = ctx.createGain(); mix.gain.value = 0.9; mix.connect(ctx.destination);
+      var drums = ctx.createGain(); drums.gain.value = 0.9; drums.connect(mix);
+      var bassG = ctx.createGain(); bassG.gain.value = 0.85 * bassLvl; bassG.connect(mix);
+      for(var s = 0; s < steps; s++){
+        var tm = t0 + when(s);
+        if(pat.kick[s]) kick(ctx, drums, tm, gMeta.kick, kickLvl);
+        if(pat.snare[s]) snare(ctx, drums, tm, false, snareLvl);
+        if(pat.hat[s]) hat(ctx, drums, tm, Math.max(0.08, pat.hat[s] * 0.45 * hatLvl), false);
+      }
+      notes.forEach(function(n){
+        var f = Math.max(30, (n.f || 55) * Math.pow(2, cents / 1200));
+        bass808(ctx, bassG, t0 + when(n.s), f, Math.max(0.1, n.l * stepDur * 0.9), null);
+      });
+      status('Превью · ' + bpm + ' BPM · ' + key);
+      toast('Превью');
+      return;
+    }
+
+    var sr = 22050;
+    var nFrames = Math.max(sr, Math.ceil(duration * sr));
+    var Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if(!Off) throw new Error('OfflineAudioContext недоступен');
+    var off = new Off(2, nFrames, sr);
+    var mix2 = off.createGain(); mix2.gain.value = 0.9; mix2.connect(off.destination);
+    var drums2 = off.createGain(); drums2.gain.value = 0.9; drums2.connect(mix2);
+    var bassG2 = off.createGain(); bassG2.gain.value = 0.85 * bassLvl; bassG2.connect(mix2);
+    var melG = off.createGain(); melG.gain.value = 0.25; melG.connect(mix2);
+
+    for(var bar = 0; bar < bars; bar++){
+      var base = bar * steps;
+      for(var s2 = 0; s2 < steps; s2++){
+        var tm2 = when(base + s2);
+        if(pat.kick[s2]) kick(off, drums2, tm2, gMeta.kick, kickLvl);
+        if(pat.snare[s2]) snare(off, drums2, tm2, false, snareLvl);
+        if(pat.hat[s2]) hat(off, drums2, tm2, Math.max(0.08, pat.hat[s2] * 0.45 * hatLvl), false);
+        if(pat.open && pat.open[s2]) hat(off, drums2, tm2, 0.25 * hatLvl, true);
+      }
+      notes.forEach(function(n){
+        var f = Math.max(30, (n.f || 55) * Math.pow(2, cents / 1200));
+        bass808(off, bassG2, when(base + n.s), f, Math.max(0.1, n.l * stepDur * 0.9), null);
+      });
+      if(bar % 2 === 0){
+        try { chord(off, melG, when(base), [sc[0], sc[2], sc[4] || sc[0] * 1.5], stepDur * 8, 0.22); } catch(e) {}
+      }
+    }
+
+    status('Рендер…');
+    buffer = await off.startRendering();
+    rawBuffer = buffer;
+    ['btnPlay','btnGo','btnDl','btnVary','btnMaster','btnStop','btnRebeat','btnDaw','btnApply'].forEach(function(id){
+      var el = $(id); if(el) el.disabled = false;
+    });
+    if($('player')) $('player').classList.remove('hidden');
+    if($('outMeta')) $('outMeta').classList.remove('hidden');
+    if($('oBpm')) $('oBpm').textContent = bpm;
+    if($('oKey')) $('oKey').textContent = key;
+    if($('oDet')) $('oDet').textContent = cents ? ((cents > 0 ? '+' : '') + cents + '¢') : '—';
+    if($('oGenre')) $('oGenre').textContent = gMeta.l || genre || '';
+    try { drawWave(buffer); } catch(e) {}
+    if($('t1')) $('t1').textContent = fmt(buffer.duration);
+    if($('t0')) $('t0').textContent = '0:00';
+    if($('fill')) $('fill').style.width = '0%';
+    status(bpm + ' BPM · ' + key + ' · ' + bars + ' bars · готово');
+    toast('Бит готов');
+  } catch(e) {
+    console.error(e);
+    var msg = (e && e.message) ? e.message : String(e);
+    status('Ошибка: ' + msg);
+    toast('Ошибка: ' + msg);
+  } finally {
+    if(btnG) btnG.disabled = false;
+    if(btnP) btnP.disabled = false;
+  }
+}
+
+/* offline master-only re-render from raw is heavy; button re-gens with master on */
+async function remaster(){flags.mst=true;$('mstOn').textContent='Вкл';$('mstOn').classList.add('on');await generate(false);toast('Master применён')}
+
+function stop(){
+  if(srcNode){ try{ srcNode.onended=null; srcNode.stop(); }catch(e){} srcNode=null; }
+  playing=false; cancelAnimationFrame(raf);
+  const bp=$('btnPlay'); if(bp) bp.textContent='Слушать';
+  const bg=$('btnGo'); if(bg) bg.textContent='▶';
+}
+async function playBuffer(fromStart){
+  if(!buffer){ toast('Сначала собери бит'); return; }
+  ensure();
+  try{ await ctx.resume(); }catch(e){}
+  if(fromStart) playOff=0;
+  stop();
+  try{
+    const s=ctx.createBufferSource();
+    s.buffer=buffer;
+    const g=ctx.createGain(); g.gain.value=1;
+    s.connect(g); g.connect(ctx.destination);
+    playStart=ctx.currentTime;
+    const off=Math.min(Math.max(0, playOff), Math.max(0, buffer.duration-0.02));
+    s.start(0, off);
+    srcNode=s; playing=true;
+    if($('btnPlay')) $('btnPlay').textContent='Пауза';
+    if($('btnGo')) $('btnGo').textContent='❚❚';
+    s.onended=()=>{
+      if(srcNode===s){
+        playing=false; playOff=0; srcNode=null;
+        if($('btnPlay')) $('btnPlay').textContent='Слушать';
+        if($('btnGo')) $('btnGo').textContent='▶';
+        if($('fill')) $('fill').style.width='0%';
+        if($('t0')) $('t0').textContent='0:00';
+      }
+    };
+    tick();
+  }catch(e){
+    console.error(e);
+    toast('Воспроизведение не удалось');
+    status('Ошибка play: '+(e.message||e));
+  }
+}
+function toggle(){
+  if(!buffer){ toast('Сначала собери бит'); return; }
+  if(playing){
+    playOff += (ctx ? (ctx.currentTime-playStart) : 0);
+    stop();
+    return;
+  }
+  playBuffer(false);
+}
+function tick(){if(!playing||!buffer)return;const cur=playOff+(ctx.currentTime-playStart);if(cur>=buffer.duration){stop();playOff=0;return}$('t0').textContent=fmt(cur);$('fill').style.width=(cur/buffer.duration*100)+'%';raf=requestAnimationFrame(tick)}
+function seek(e){if(!buffer)return;const r=e.currentTarget.getBoundingClientRect();const clientX=e.touches?e.touches[0].clientX:e.clientX;const p=Math.max(0,Math.min(1,(clientX-r.left)/r.width));playOff=p*buffer.duration;$('fill').style.width=(p*100)+'%';$('t0').textContent=fmt(playOff);if(playing){stop();toggle()}}
+function drawWave(buf){
+  const c=$('wave'); if(!c || !buf) return;
+  const w=c.width=Math.max(300,(c.clientWidth||300)*2);
+  const h=c.height=104;
+  const g=c.getContext('2d'); if(!g) return;
+  g.clearRect(0,0,w,h);
+  const data=buf.getChannelData(0);
+  const step=Math.max(1, Math.ceil(data.length/w));
+  const col=(getComputedStyle(document.documentElement).getPropertyValue('--a')||'#c8f542').trim();
+  g.strokeStyle=col; g.globalAlpha=0.9; g.lineWidth=2; g.beginPath();
+  for(let x=0;x<w;x++){
+    let min=1,max=-1;
+    for(let i=0;i<step;i++){ const v=data[x*step+i]||0; if(v<min)min=v; if(v>max)max=v; }
+    g.moveTo(x,(1+min)*h/2); g.lineTo(x,(1+max)*h/2);
+  }
+  g.stroke();
+}
+function download(){if(!buffer)return;const wav=toWav(buffer);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));a.download='beatlab_'+genre+'_'+$('bpm').value+'bpm.wav';a.click();toast('Скачано')}
+function toWav(buffer){const ch=buffer.numberOfChannels,sr=buffer.sampleRate,len=buffer.length;const dataLen=len*ch*2,ab=new ArrayBuffer(44+dataLen),v=new DataView(ab);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+dataLen,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,dataLen,true);let off=44;const chs=[];for(let c=0;c<ch;c++)chs.push(buffer.getChannelData(c));for(let i=0;i<len;i++)for(let c=0;c<ch;c++){let s=Math.max(-1,Math.min(1,chs[c][i]));v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2}return ab}
+
+function randomVibe(){
+  const g=GENRES[Math.floor(rand()*GENRES.length)];
+  genre=g.id;renderGenres();
+  $('bpm').value=g.bpm+Math.floor(rand()*8-4);
+  $('swing').value=g.swing;$('swingV').textContent=g.swing+'%';
+  $('energy').value=['low','mid','high'][Math.floor(rand()*3)];
+  $('detune').value=Math.floor(rand()*21-10);$('detuneV').textContent=((+$('detune').value)>0?'+':'')+$('detune').value+'¢';
+  reseed();toast(g.l+' · random');
+}
+
+
+function writeVarLen(n){const bytes=[];n|=0;let buf=n&0x7f;while((n>>=7)){buf<<=8;buf|=(n&0x7f)|0x80}const out=[];while(true){out.push(buf&0xff);if(buf&0x80)buf>>=8;else break}return out}
+function buildMidi(tracks){
+  // tracks: array of arrays of {t, type, note, vel, ch, dur}
+  const PPQ=480;
+  function trackChunk(events){
+    const data=[];
+    // tempo meta approx 120 will be set from bpm outside - use set tempo
+    let abs=0;
+    const sorted=events.slice().sort((a,b)=>a.t-b.t||0);
+    let last=0;
+    function pushDelta(tick){const d=Math.max(0,tick-last);last=tick;data.push(...writeVarLen(d))}
+    sorted.forEach(ev=>{
+      pushDelta(ev.t);
+      if(ev.meta===0x51){data.push(0xFF,0x51,0x03,(ev.us>>16)&255,(ev.us>>8)&255,ev.us&255)}
+      else if(ev.type==='on'){data.push(0x90|(ev.ch&15),ev.note&127,ev.vel&127)}
+      else if(ev.type==='off'){data.push(0x80|(ev.ch&15),ev.note&127,0x40)}
+    });
+    pushDelta(last+10);data.push(0xFF,0x2F,0x00);
+    const len=data.length;const hdr=[0x4d,0x54,0x72,0x6b,(len>>24)&255,(len>>16)&255,(len>>8)&255,len&255];
+    return new Uint8Array(hdr.concat(data));
+  }
+  const hdr=new Uint8Array([0x4d,0x54,0x68,0x64,0,0,0,6,0,1,0,tracks.length,(PPQ>>8)&255,PPQ&255]);
+  const parts=[hdr,...tracks.map(trackChunk)];
+  let total=parts.reduce((s,a)=>s+a.length,0);const out=new Uint8Array(total);let o=0;parts.forEach(a=>{out.set(a,o);o+=a.length});
+  return out;
+}
+function patternToMidi(kind){
+  if(!lastPattern){toast('Сначала собери бит');return}
+  const {bpm,bars,stepsPerBar,pat,bnotes}=lastPattern;
+  const PPQ=480; const stepTicks=PPQ/4; // 16th
+  const us=Math.round(60000000/bpm);
+  const drum=[],bass=[],mel=[];
+  // tempo track events mixed into first
+  const mapKick=36,mapSnare=38,mapHat=42,mapOpen=46;
+  for(let bar=0;bar<bars;bar++){
+    for(let s=0;s<stepsPerBar;s++){
+      const t=(bar*stepsPerBar+s)*stepTicks;
+      if(pat.kick[s]){drum.push({t,type:'on',note:mapKick,vel:Math.round(80+pat.kick[s]*40),ch:9});drum.push({t:t+stepTicks/2,type:'off',note:mapKick,vel:0,ch:9})}
+      if(pat.snare[s]){drum.push({t,type:'on',note:mapSnare,vel:90,ch:9});drum.push({t:t+stepTicks/2,type:'off',note:mapSnare,vel:0,ch:9})}
+      if(pat.hat[s]){drum.push({t,type:'on',note:mapHat,vel:Math.round(40+pat.hat[s]*50),ch:9});drum.push({t:t+stepTicks/3,type:'off',note:mapHat,vel:0,ch:9})}
+      if(pat.open[s]){drum.push({t,type:'on',note:mapOpen,vel:70,ch:9});drum.push({t:t+stepTicks,type:'off',note:mapOpen,vel:0,ch:9})}
+    }
+    bnotes.forEach(n=>{
+      const t=(bar*stepsPerBar+n.s)*stepTicks;
+      const note=24+Math.round(12*Math.log2((n.f*4)/440)+69-60); // rough
+      const nn=Math.max(24,Math.min(48, note));
+      bass.push({t,type:'on',note:nn,vel:100,ch:0});
+      bass.push({t:t+n.l*stepTicks*0.9,type:'off',note:nn,vel:0,ch:0});
+    });
+  }
+  // melody root pulses
+  for(let bar=0;bar<bars;bar+=2){
+    const t=bar*stepsPerBar*stepTicks;
+    mel.push({t,type:'on',note:60,vel:70,ch:1});
+    mel.push({t:t+stepsPerBar*stepTicks*0.5,type:'off',note:60,vel:0,ch:1});
+  }
+  drum.unshift({t:0,meta:0x51,us:us});
+  bass.unshift({t:0,meta:0x51,us:us});
+  mel.unshift({t:0,meta:0x51,us:us});
+  let bytes;
+  if(kind==='drums') bytes=buildMidi([drum]);
+  else if(kind==='bass') bytes=buildMidi([bass]);
+  else if(kind==='mel') bytes=buildMidi([mel]);
+  else bytes=buildMidi([drum,bass,mel]);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([bytes],{type:'audio/midi'}));
+  a.download='beatlab_'+kind+'_'+bpm+'bpm.mid';
+  a.click();
+  toast('MIDI скачан');
+}
+function exportPatternTxt(){
+  if(!lastPattern){toast('Сначала собери бит');return}
+  const {bpm,key,bars,pat,bnotes,genre,cents}=lastPattern;
+  let s='BeatLab pattern\\nBPM '+bpm+' Key '+key+' Detune '+cents+' Genre '+genre+' Bars '+bars+'\\n\\n';
+  s+='Kick:  '+pat.kick.map(x=>x?1:0).join(' ')+'\\n';
+  s+='Snare: '+pat.snare.map(x=>x?1:0).join(' ')+'\\n';
+  s+='Hat:   '+pat.hat.map(x=>x?Math.round(x*10)/10:0).join(' ')+'\\n';
+  s+='808:   '+JSON.stringify(bnotes)+'\\n';
+  s+='\\nImport MIDI into FL Studio / Ableton / Logic / Reaper / Cubase / Bitwig / Studio One / GarageBand.\\n';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));
+  a.download='beatlab_pattern.txt';a.click();
+}
+
+$('btnRebeat').onclick=()=>generate(false);
+$('btnDaw').onclick=()=>{const p=$('dawPanel');p.classList.toggle('hidden')};
+$('dawMidi').onclick=()=>patternToMidi('all');
+$('dawDrums').onclick=()=>patternToMidi('drums');
+$('dawBass').onclick=()=>patternToMidi('bass');
+$('dawMel').onclick=()=>patternToMidi('mel');
+$('dawTxt').onclick=exportPatternTxt;
+
+$('btnGen').onclick=()=>generate(false,{});
+$('btnPreview').onclick=()=>generate(false,{preview:true,keepSeed:true});
+$('btnApply').onclick=()=>generate(false,{keepSeed:true});
+$('btnVary').onclick=()=>generate(true);
+$('btnMaster').onclick=remaster;
+$('btnPlay').onclick=toggle;$('btnGo').onclick=toggle;$('btnDl').onclick=download;
+$('btnStop').onclick=()=>{stop();playOff=0;const f=$('fill');if(f)f.style.width='0%';const t0=$('t0');if(t0)t0.textContent='0:00'};
+$('btnRandom').onclick=randomVibe;
+const barEl=$('bar'); if(barEl){ barEl.addEventListener('click',seek); barEl.addEventListener('touchstart',e=>{e.preventDefault();seek(e)},{passive:false}); }
+['touchstart','click'].forEach(ev=>document.body.addEventListener(ev,()=>{try{ensure()}catch(e){}},{once:true,passive:true}));
+reseed();
+})();
+</script>
+</body>
+</html>
